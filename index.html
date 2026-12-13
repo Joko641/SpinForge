@@ -823,6 +823,32 @@
                 <div id="notif-modal-gift-meta" class="text-xs text-white/75"></div>
             </div>
 
+            <div class="bg-white/5 border border-white/15 rounded-2xl p-3.5 space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="notif-schedule-date" class="block text-[11px] font-semibold text-white/80 mb-1">
+                            📅 Date de la notification
+                        </label>
+                        <input type="date" id="notif-schedule-date" onchange="updateNotifDayPreview()"
+                               class="liquid-input w-full px-3 py-2 rounded-xl text-xs sm:text-sm">
+                    </div>
+                    <div>
+                        <label for="notif-schedule-time" class="block text-[11px] font-semibold text-white/80 mb-1">
+                            ⏰ Heure de la notification
+                        </label>
+                        <input type="time" id="notif-schedule-time" onchange="updateNotifDayPreview()"
+                               class="liquid-input w-full px-3 py-2 rounded-xl text-xs sm:text-sm">
+                    </div>
+                </div>
+                <div class="flex items-center justify-between gap-2 text-xs">
+                    <span id="notif-day-preview" class="font-semibold text-amber-200/95"></span>
+                    <button type="button" onclick="downloadGiftCalendarEvent()"
+                            class="liquid-btn px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-white/90 shrink-0">
+                        📆 Calendrier (.ics)
+                    </button>
+                </div>
+            </div>
+
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2.5 pt-1">
                 <button type="button" onclick="closeGiftNotifModal()"
                         class="liquid-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold text-white/85">
@@ -831,7 +857,7 @@
                 <button type="button" id="confirm-send-gift-notif-btn" onclick="confirmSendGiftNotification()"
                         class="liquid-btn liquid-btn-primary px-4 py-2.5 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-2">
                     <span>🔔</span>
-                    <span>Envoyer la notification</span>
+                    <span>Planifier / Envoyer</span>
                 </button>
             </div>
         </div>
@@ -918,7 +944,8 @@
             activeRecipient: 'Maman',
             hidePrices: false,
             selectedFormStars: 5,
-            gifts: []
+            gifts: [],
+            scheduledNotifications: []
         };
 
         let pendingNotificationGift = null;
@@ -1689,16 +1716,51 @@
             return 'me';
         }
 
+        function formatFrenchDayAndDate(dateStr, timeStr) {
+            if (!dateStr) return '';
+            const [y, m, d] = dateStr.split('-').map(Number);
+            if (!y || !m || !d) return dateStr;
+            const [hh, mm] = (timeStr || '09:00').split(':').map(Number);
+            const dt = new Date(y, m - 1, d, isNaN(hh) ? 9 : hh, isNaN(mm) ? 0 : mm);
+            const dayName = dt.toLocaleDateString('fr-FR', { weekday: 'long' });
+            const formattedDay = dayName.charAt(0).toUpperCase() + dayName.slice(1);
+            const fullDate = dt.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+            const hm = `${String(isNaN(hh) ? 9 : hh).padStart(2, '0')}:${String(isNaN(mm) ? 0 : mm).padStart(2, '0')}`;
+            return `${formattedDay} ${fullDate} à ${hm}`;
+        }
+
+        function updateNotifDayPreview() {
+            const dateInput = document.getElementById('notif-schedule-date');
+            const timeInput = document.getElementById('notif-schedule-time');
+            const previewEl = document.getElementById('notif-day-preview');
+            if (!dateInput || !previewEl) return;
+            previewEl.textContent = `🗓️ ${formatFrenchDayAndDate(dateInput.value, timeInput ? timeInput.value : '09:00')}`;
+        }
+
         function openGiftNotifModal(gift) {
             pendingNotificationGift = gift;
             const modal = document.getElementById('gift-notif-modal');
             const nameEl = document.getElementById('notif-modal-gift-name');
             const metaEl = document.getElementById('notif-modal-gift-meta');
+            const dateInput = document.getElementById('notif-schedule-date');
+            const timeInput = document.getElementById('notif-schedule-time');
 
             if (nameEl) nameEl.textContent = gift.name;
             const starsText = `${'★'.repeat(gift.stars)}${'☆'.repeat(5 - gift.stars)} (${gift.stars}/5)`;
             const ownerText = gift.owner === 'me' ? 'Ma liste' : `Liste de ${gift.owner}`;
             if (metaEl) metaEl.textContent = `${ownerText} • ${gift.category} • ${starsText}`;
+
+            const now = new Date();
+            const defaultDate = new Date(now.getTime() + 60 * 60 * 1000);
+            const yyyy = defaultDate.getFullYear();
+            const mm = String(defaultDate.getMonth() + 1).padStart(2, '0');
+            const dd = String(defaultDate.getDate()).padStart(2, '0');
+            const hh = String(defaultDate.getHours()).padStart(2, '0');
+            const min = String(defaultDate.getMinutes()).padStart(2, '0');
+
+            if (dateInput) dateInput.value = `${yyyy}-${mm}-${dd}`;
+            if (timeInput) timeInput.value = `${hh}:${min}`;
+            updateNotifDayPreview();
 
             if (modal) modal.classList.remove('hidden');
         }
@@ -1709,121 +1771,129 @@
             if (modal) modal.classList.add('hidden');
         }
 
-        function dispatchSystemOrAppNotification(gift) {
+        function buildGiftNotificationPayload(gift, scheduleLabel = '') {
             const title = `WishFlow • ${gift.name}`;
-            const body = `Objet ajouté : ${gift.name} (${gift.stars} ★)${gift.owner !== 'me' ? ' — Liste de ' + gift.owner : ''}${gift.note ? ' • ' + gift.note : ''}`;
-
-            if (typeof window.envoyerVraieNotifTelephone === 'function') {
-                window.envoyerVraieNotifTelephone(title, body).then((sent) => {
-                    if (sent) {
-                        showToast(`Notification envoyée pour « ${gift.name} »`, '🔔');
-                    } else {
-                        showToast(`Notification envoyée pour « ${gift.name} »`, '🔔');
-                    }
-                }).catch(() => {
-                    showToast(`Notification envoyée pour « ${gift.name} »`, '🔔');
-                });
-                return;
-            }
-
-            showToast(`Notification envoyée pour « ${gift.name} »`, '🔔');
+            const schedulePart = scheduleLabel ? ` (${scheduleLabel})` : '';
+            const body = `Objet : ${gift.name} (${gift.stars} ★)${schedulePart}${gift.owner !== 'me' ? ' — Liste de ' + gift.owner : ''}${gift.note ? ' • ' + gift.note : ''}`;
+            return { title, body };
         }
 
-        function confirmSendGiftNotification() {
+        async function dispatchSystemOrAppNotification(gift, scheduleLabel = '') {
+            const { title, body } = buildGiftNotificationPayload(gift, scheduleLabel);
+
+            if (typeof window.envoyerVraieNotifTelephone === 'function') {
+                try {
+                    await window.envoyerVraieNotifTelephone(title, body);
+                } catch (e) {
+                    // Ignorer les erreurs d'envoi
+                }
+            }
+            showToast(`Notification envoyée : « ${gift.name} »`, '🔔');
+        }
+
+        function downloadGiftCalendarEvent() {
+            if (!pendingNotificationGift) return;
+            const dateInput = document.getElementById('notif-schedule-date');
+            const timeInput = document.getElementById('notif-schedule-time');
+            const dateVal = dateInput && dateInput.value ? dateInput.value : '';
+            const timeVal = timeInput && timeInput.value ? timeInput.value : '09:00';
+            if (!dateVal) return;
+
+            const [y, m, d] = dateVal.split('-');
+            const [hh, mm] = timeVal.split(':');
+            const dtStart = `${y}${m}${d}T${String(hh || '09').padStart(2, '0')}${String(mm || '00').padStart(2, '0')}00`;
+
+            const icsContent = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//WishFlow//FR',
+                'BEGIN:VEVENT',
+                `UID:${pendingNotificationGift.id}@wishflow`,
+                `DTSTAMP:${dtStart}`,
+                `DTSTART:${dtStart}`,
+                `SUMMARY:WishFlow : ${pendingNotificationGift.name.replace(/,/g, ' ')}`,
+                `DESCRIPTION:Cadeau (${pendingNotificationGift.stars}/5 étoiles)${pendingNotificationGift.url ? ' - ' + pendingNotificationGift.url : ''}`,
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `wishflow-${pendingNotificationGift.id}.ics`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        async function confirmSendGiftNotification() {
             if (!pendingNotificationGift) {
                 closeGiftNotifModal();
                 return;
             }
             const giftToNotify = pendingNotificationGift;
+            const dateInput = document.getElementById('notif-schedule-date');
+            const timeInput = document.getElementById('notif-schedule-time');
+            const dateStr = dateInput ? dateInput.value : '';
+            const timeStr = timeInput ? timeInput.value : '09:00';
+
             closeGiftNotifModal();
-            dispatchSystemOrAppNotification(giftToNotify);
-        }
 
-        function handleAddGift(event) {
-            event.preventDefault();
-            const nameInput = document.getElementById('gift-name');
-            const urlInput = document.getElementById('gift-url');
-            const priceInput = document.getElementById('gift-price');
-            const categoryInput = document.getElementById('gift-category');
-            const noteInput = document.getElementById('gift-note');
-
-            const name = nameInput.value.trim();
-            if (!name) return;
-
-            let url = urlInput.value.trim();
-            if (url && !/^https?:\/\//i.test(url)) {
-                url = 'https://' + url;
+            if (!dateStr) {
+                await dispatchSystemOrAppNotification(giftToNotify);
+                return;
             }
 
-            const priceVal = parseFloat(priceInput.value);
+            const [y, m, d] = dateStr.split('-').map(Number);
+            const [hh, mm] = (timeStr || '09:00').split(':').map(Number);
+            const targetTimestamp = new Date(y, m - 1, d, isNaN(hh) ? 9 : hh, isNaN(mm) ? 0 : mm, 0).getTime();
+            const scheduleLabel = formatFrenchDayAndDate(dateStr, timeStr);
 
-            const newGift = {
-                id: 'g-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-                owner: getCurrentOwnerKey(),
-                name: name,
-                url: url,
-                price: isNaN(priceVal) ? null : priceVal,
-                category: categoryInput.value,
-                note: noteInput.value.trim(),
-                stars: state.selectedFormStars,
-                acquired: false,
-                createdAt: Date.now()
-            };
+            if (typeof window.envoyerVraieNotifTelephone === 'function' && 'Notification' in window && Notification.permission === 'default') {
+                try {
+                    await Notification.requestPermission();
+                } catch (e) {}
+            }
 
-            state.gifts.push(newGift);
+            if (targetTimestamp <= Date.now()) {
+                await dispatchSystemOrAppNotification(giftToNotify, scheduleLabel);
+                return;
+            }
+
+            if (!Array.isArray(state.scheduledNotifications)) {
+                state.scheduledNotifications = [];
+            }
+
+            state.scheduledNotifications.push({
+                id: 'sched-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                gift: giftToNotify,
+                targetTimestamp: targetTimestamp,
+                scheduleLabel: scheduleLabel
+            });
             saveState();
-
-            nameInput.value = '';
-            urlInput.value = '';
-            priceInput.value = '';
-            noteInput.value = '';
-            setFormStars(5);
-
-            renderGiftsList();
-            openGiftNotifModal(newGift);
+            showToast(`Planifiée : ${scheduleLabel}`, '⏰');
         }
 
-        function updateGiftStars(giftId, newStars) {
-            const gift = state.gifts.find(g => g.id === giftId);
-            if (!gift) return;
-            gift.stars = newStars;
-            saveState();
-            renderGiftsList();
-        }
+        function processDueScheduledNotifications() {
+            if (!Array.isArray(state.scheduledNotifications) || state.scheduledNotifications.length === 0) return;
+            const now = Date.now();
+            const remaining = [];
+            let changed = false;
 
-        function toggleGiftAcquired(giftId) {
-            const gift = state.gifts.find(g => g.id === giftId);
-            if (!gift) return;
-            gift.acquired = !gift.acquired;
-            saveState();
-            renderGiftsList();
-        }
+            state.scheduledNotifications.forEach(item => {
+                if (item.targetTimestamp <= now) {
+                    changed = true;
+                    dispatchSystemOrAppNotification(item.gift, item.scheduleLabel);
+                } else {
+                    remaining.push(item);
+                }
+            });
 
-        function deleteGift(giftId) {
-            state.gifts = state.gifts.filter(g => g.id !== giftId);
-            saveState();
-            renderGiftsList();
-        }
-
-        function getCategoryEmoji(cat) {
-            const map = {
-                Tech: '🎧',
-                Mode: '👟',
-                Maison: '🕯️',
-                Loisirs: '🎮',
-                Beauté: '✨',
-                Autre: '🎁'
-            };
-            return map[cat] || '🎁';
-        }
-
-        function extractDomain(url) {
-            if (!url) return '';
-            try {
-                const u = new URL(url);
-                return u.hostname.replace(/^www\./, '');
-            } catch (e) {
-                return 'Lien externe';
+            if (changed) {
+                state.scheduledNotifications = remaining;
+                saveState();
             }
         }
 
@@ -2101,7 +2171,104 @@
             initNativeAudioListeners();
             animateSeasonCanvas();
             startSplashSequence();
+            processDueScheduledNotifications();
+            setInterval(processDueScheduledNotifications, 10000);
         });
+
+        /* =====================================================================
+           GESTION DES CADEAUX & UTILITAIRES D'AFFICHAGE
+           ===================================================================== */
+        function handleAddGift(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById('gift-name');
+            const urlInput = document.getElementById('gift-url');
+            const priceInput = document.getElementById('gift-price');
+            const categoryInput = document.getElementById('gift-category');
+            const noteInput = document.getElementById('gift-note');
+
+            const name = nameInput ? nameInput.value.trim() : '';
+            if (!name) return;
+
+            let url = urlInput ? urlInput.value.trim() : '';
+            if (url && !/^https?:\/\//i.test(url)) {
+                url = 'https://' + url;
+            }
+
+            const rawPrice = priceInput ? parseFloat(priceInput.value) : NaN;
+            const price = !isNaN(rawPrice) && rawPrice >= 0 ? rawPrice : null;
+            const category = categoryInput ? categoryInput.value : 'Autre';
+            const note = noteInput ? noteInput.value.trim() : '';
+            const stars = Math.min(5, Math.max(1, Number(state.selectedFormStars) || 5));
+
+            const newGift = {
+                id: 'g-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                owner: getCurrentOwnerKey(),
+                name,
+                url,
+                price,
+                category,
+                note,
+                stars,
+                acquired: false,
+                createdAt: Date.now()
+            };
+
+            state.gifts.unshift(newGift);
+            saveState();
+            renderGiftsList();
+
+            if (nameInput) nameInput.value = '';
+            if (urlInput) urlInput.value = '';
+            if (priceInput) priceInput.value = '';
+            if (noteInput) noteInput.value = '';
+            setFormStars(5);
+
+            openGiftNotifModal(newGift);
+        }
+
+        function updateGiftStars(giftId, newStars) {
+            const gift = state.gifts.find(g => g.id === giftId);
+            if (!gift) return;
+            gift.stars = Math.min(5, Math.max(1, Number(newStars) || 1));
+            saveState();
+            renderGiftsList();
+        }
+
+        function toggleGiftAcquired(giftId) {
+            const gift = state.gifts.find(g => g.id === giftId);
+            if (!gift) return;
+            gift.acquired = !gift.acquired;
+            saveState();
+            renderGiftsList();
+        }
+
+        function deleteGift(giftId) {
+            state.gifts = state.gifts.filter(g => g.id !== giftId);
+            saveState();
+            renderGiftsList();
+        }
+
+        function extractDomain(rawUrl) {
+            if (!rawUrl) return 'le lien';
+            try {
+                const parsed = new URL(rawUrl);
+                return parsed.hostname.replace(/^www\./i, '');
+            } catch (e) {
+                return rawUrl.replace(/^https?:\/\//i, '').split('/')[0] || 'le lien';
+            }
+        }
+
+        function getCategoryEmoji(category) {
+            const map = {
+                'Tech': '🎧',
+                'Mode': '👟',
+                'Maison': '🕯️',
+                'Loisirs': '🎮',
+                'Beauté': '✨',
+                'Autre': '🎁'
+            };
+            return map[category] || '🎁';
+        }
     </script>
 </body>
 </html>
