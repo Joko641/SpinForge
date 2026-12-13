@@ -2,29 +2,40 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SpinForge — Roue de la Fortune</title>
-  <!-- Lien de téléchargement de l'application une fois publiée sur GitHub (laisser vide pour masquer le lien) -->
-  <meta name="app-download-url" content="" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Roue &amp; Choix</title>
 
-  <!-- Favicon Squircle Apple Liquid Glass intégré en Data-URI (prêt pour GitHub Pages) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='100%25' stop-color='%23e2e8f0'/%3E%3C/linearGradient%3E%3ClinearGradient id='ring' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='50%25' stop-color='%23818cf8'/%3E%3Cstop offset='100%25' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='url(%23bg)' stroke='%23cbd5e1' stroke-width='1.5'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='url(%23ring)' stroke-width='7'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%230f172a'/%3E%3Cpolygon points='32,8 28,15 36,15' fill='%230f172a'/%3E%3C/svg%3E" />
+  <!-- Support PWA / Écran d'accueil iOS, Android & PC -->
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Roue &amp; Choix" />
+  <meta name="theme-color" content="#f1f5f9" />
+
+  <!-- Icône Squircle SVG intégrée pour iOS / Écran d'accueil -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='sqBg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='100%25' stop-color='%23e2e8f0'/%3E%3C/linearGradient%3E%3ClinearGradient id='sqRing' x1='15%25' y1='10%25' x2='85%25' y2='90%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='50%25' stop-color='%23818cf8'/%3E%3Cstop offset='100%25' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='172' height='172' rx='42' fill='url(%23sqBg)' stroke='%23cbd5e1' stroke-width='3'/%3E%3Ccircle cx='90' cy='96' r='54' fill='none' stroke='url(%23sqRing)' stroke-width='20'/%3E%3Cline x1='90' y1='42' x2='90' y2='150' stroke='%23ffffff' stroke-width='4' opacity='0.85'/%3E%3Cline x1='36' y1='96' x2='144' y2='96' stroke='%23ffffff' stroke-width='4' opacity='0.85'/%3E%3Ccircle cx='90' cy='96' r='16' fill='%23ffffff' stroke='%230f172a' stroke-width='5'/%3E%3Cpath d='M90 12C90 12 78 29 78 36C78 42.6 83.4 48 90 48C96.6 48 102 42.6 102 36C102 29 90 12 90 12Z' fill='%230f172a'/%3E%3C/svg%3E" />
+
+  <!-- Favicon SVG intégré en Data-URI -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='favBg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='100%25' stop-color='%23e2e8f0'/%3E%3C/linearGradient%3E%3ClinearGradient id='favRing' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='50%25' stop-color='%23818cf8'/%3E%3Cstop offset='100%25' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='url(%23favBg)' stroke='%23cbd5e1' stroke-width='1.5'/%3E%3Ccircle cx='32' cy='34' r='19' fill='none' stroke='url(%23favRing)' stroke-width='7'/%3E%3Ccircle cx='32' cy='34' r='6' fill='%23ffffff' stroke='%230f172a' stroke-width='2'/%3E%3Cpath d='M32 4C32 4 27.5 10.5 27.5 13C27.5 15.5 29.5 17.5 32 17.5C34.5 17.5 36.5 15.5 36.5 13C36.5 10.5 32 4 32 4Z' fill='%230f172a'/%3E%3C/svg%3E" />
+
+  <!-- Manifeste PWA intégré en Data-URI -->
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Roue%20%26%20Choix%22%2C%22short_name%22%3A%22Roue%20%26%20Choix%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f1f5f9%22%2C%22theme_color%22%3A%22%23f1f5f9%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data:image/svg+xml,%253Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%253E%253Cdefs%253E%253ClinearGradient id='mBg' x1='0%2525' y1='0%2525' x2='100%2525' y2='100%2525'%253E%253Cstop offset='0%2525' stop-color='%2523ffffff'/%253E%253Cstop offset='100%2525' stop-color='%2523e2e8f0'/%253E%253C/linearGradient%253E%253ClinearGradient id='mRing' x1='0%2525' y1='0%2525' x2='100%2525' y2='100%2525'%253E%253Cstop offset='0%2525' stop-color='%252338bdf8'/%253E%253Cstop offset='50%2525' stop-color='%2523818cf8'/%253E%253Cstop offset='100%2525' stop-color='%2523f472b6'/%253E%253C/linearGradient%253E%253C/defs%253E%253Crect x='6' y='6' width='180' height='180' rx='44' fill='url(%2523mBg)' stroke='%2523cbd5e1' stroke-width='3'/%253E%253Ccircle cx='96' cy='102' r='58' fill='none' stroke='url(%2523mRing)' stroke-width='22'/%253E%253Ccircle cx='96' cy='102' r='17' fill='%2523ffffff' stroke='%25230f172a' stroke-width='5'/%253E%253Cpath d='M96 14C96 14 83 32 83 39C83 46.2 88.8 52 96 52C103.2 52 109 46.2 109 39C109 32 96 14 96 14Z' fill='%25230f172a'/%253E%253C/svg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image/svg+xml%22%7D%2C%7B%22src%22%3A%22data:image/svg+xml,%253Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%253E%253Cdefs%253E%253ClinearGradient id='mBg512' x1='0%2525' y1='0%2525' x2='100%2525' y2='100%2525'%253E%253Cstop offset='0%2525' stop-color='%2523ffffff'/%253E%253Cstop offset='100%2525' stop-color='%2523e2e8f0'/%253E%253C/linearGradient%253E%253ClinearGradient id='mRing512' x1='0%2525' y1='0%2525' x2='100%2525' y2='100%2525'%253E%253Cstop offset='0%2525' stop-color='%252338bdf8'/%253E%253Cstop offset='50%2525' stop-color='%2523818cf8'/%253E%253Cstop offset='100%2525' stop-color='%2523f472b6'/%253E%253C/linearGradient%253E%253C/defs%253E%253Crect x='16' y='16' width='480' height='480' rx='118' fill='url(%2523mBg512)' stroke='%2523cbd5e1' stroke-width='8'/%253E%253Ccircle cx='256' cy='272' r='154' fill='none' stroke='url(%2523mRing512)' stroke-width='58'/%253E%253Ccircle cx='256' cy='272' r='45' fill='%2523ffffff' stroke='%25230f172a' stroke-width='14'/%253E%253Cpath d='M256 36C256 36 222 84 222 103C222 121.8 237.2 137 256 137C274.8 137 290 121.8 290 103C290 84 256 36 256 36Z' fill='%25230f172a'/%253E%253C/svg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image/svg+xml%22%7D%5D%7D" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Police Inter & SF Pro Display fallback -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Police Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --glass-bg: rgba(255, 255, 255, 0.52);
-      --glass-bg-strong: rgba(255, 255, 255, 0.72);
-      --glass-border: rgba(255, 255, 255, 0.85);
-      --glass-shadow: 0 12px 36px -8px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
-      --glass-inset: inset 0 1.5px 1.5px rgba(255, 255, 255, 0.95), inset 0 -1px 2px rgba(148, 163, 184, 0.18);
+      --glass-bg: rgba(255, 255, 255, 0.56);
+      --glass-bg-strong: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.88);
+      --glass-shadow: 0 14px 38px -10px rgba(15, 23, 42, 0.09), 0 2px 8px -1px rgba(15, 23, 42, 0.04);
+      --glass-inset: inset 0 1.5px 1.5px rgba(255, 255, 255, 0.96), inset 0 -1px 2px rgba(148, 163, 184, 0.2);
       --liquid-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
       --liquid-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -35,50 +46,46 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
       color: #0f172a;
       min-height: 100vh;
       overflow-x: hidden;
-      background-color: #f6f8fc;
-      /* Fond Mesh lumineux et aérien façon iOS 27 */
+      background-color: #f1f5f9;
+      /* Dégradé mesh lumineux inspiré d'Apple iOS 27 */
       background-image:
-        radial-gradient(at 12% 14%, rgba(186, 230, 253, 0.65) 0px, transparent 48%),
-        radial-gradient(at 88% 12%, rgba(233, 213, 255, 0.58) 0px, transparent 46%),
-        radial-gradient(at 78% 85%, rgba(254, 205, 211, 0.45) 0px, transparent 50%),
-        radial-gradient(at 18% 88%, rgba(209, 250, 229, 0.55) 0px, transparent 48%);
+        radial-gradient(at 10% 12%, rgba(186, 230, 253, 0.72) 0px, transparent 48%),
+        radial-gradient(at 90% 10%, rgba(224, 231, 255, 0.75) 0px, transparent 46%),
+        radial-gradient(at 82% 86%, rgba(252, 231, 243, 0.65) 0px, transparent 50%),
+        radial-gradient(at 16% 88%, rgba(209, 250, 229, 0.65) 0px, transparent 48%);
       background-attachment: fixed;
-    }
-
-    /* Orbes lumineux flottants subtils en arrière-plan */
-    .ambient-orb {
-      position: fixed;
-      border-radius: 9999px;
-      filter: blur(70px);
-      z-index: 0;
-      pointer-events: none;
-      opacity: 0.55;
-      transform: translate3d(0, 0, 0);
-      will-change: transform;
-      animation: floatOrb 18s ease-in-out infinite alternate;
-    }
-    @keyframes floatOrb {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(24px, -18px, 0) scale(1.06); }
-    }
-
-    /* Support des zones sûres (encoches iPhone / écrans arrondis) et réactivité tactile */
-    body {
       padding-top: env(safe-area-inset-top, 0px);
       padding-bottom: env(safe-area-inset-bottom, 0px);
       padding-left: env(safe-area-inset-left, 0px);
       padding-right: env(safe-area-inset-right, 0px);
     }
 
-    button, a, label, input, textarea {
+    /* Orbes lumineux flottants fluides */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(72px);
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.52;
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(20px, -16px, 0) scale(1.05); }
+    }
+
+    button, a, label, input, textarea, select {
       touch-action: manipulation;
     }
 
-    /* Désactivation des effets hover/suivi souris coûteux sur écrans tactiles (iPhone, Samsung, tablettes) */
     @media (hover: none) and (pointer: coarse) {
       .liquid-btn::before {
         display: none !important;
@@ -92,11 +99,11 @@
       }
     }
 
-    /* Respect des préférences de mouvement réduit */
     @media (prefers-reduced-motion: reduce) {
       .ambient-orb,
       .liquid-drop-bounce,
       .water-ripple,
+      .water-droplet-bead,
       .pointer-tick {
         animation: none !important;
       }
@@ -106,9 +113,7 @@
       }
     }
 
-    /* =========================================================================
-       PANNEAUX & CARTES LIQUID GLASS (iOS 27)
-       ========================================================================= */
+    /* Panneaux translucides Liquid Glass */
     .liquid-panel {
       background: var(--glass-bg);
       backdrop-filter: blur(28px) saturate(190%);
@@ -121,23 +126,21 @@
       background: var(--glass-bg-strong);
       backdrop-filter: blur(34px) saturate(200%);
       -webkit-backdrop-filter: blur(34px) saturate(200%);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      box-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.14), var(--glass-inset);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      box-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.15), var(--glass-inset);
     }
 
-    /* =========================================================================
-       BOUTONS GLASSMORPHISM & PHYSIQUE "GOUTTE D'EAU" iOS 27
-       ========================================================================= */
+    /* Boutons Glassmorphism avec reflet supérieur & animation goutte d'eau */
     .liquid-btn {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.44) 100%);
-      backdrop-filter: blur(22px) saturate(185%);
-      -webkit-backdrop-filter: blur(22px) saturate(185%);
-      border: 1px solid rgba(255, 255, 255, 0.88);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.46) 100%);
+      backdrop-filter: blur(22px) saturate(190%);
+      -webkit-backdrop-filter: blur(22px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
       box-shadow:
         0 6px 20px -4px rgba(15, 23, 42, 0.08),
-        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.98),
+        inset 0 2px 1.5px rgba(255, 255, 255, 1),
         inset 0 -1.5px 2px rgba(148, 163, 184, 0.22);
       color: #0f172a;
       transition:
@@ -149,20 +152,33 @@
       user-select: none;
     }
 
-    /* Reflet spéculaire dynamique qui suit la souris */
+    /* Reflet supérieur façon goutte d'eau iOS */
+    .liquid-btn::after {
+      content: "";
+      position: absolute;
+      top: 1px;
+      left: 12%;
+      right: 12%;
+      height: 36%;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
+    }
+
+    /* Halo spéculaire suivant le curseur */
     .liquid-btn::before {
       content: "";
       position: absolute;
       inset: 0;
       border-radius: inherit;
       background: radial-gradient(
-        110px circle at var(--mx, 50%) var(--my, 30%),
-        rgba(255, 255, 255, 0.85),
-        rgba(255, 255, 255, 0.1) 55%,
+        115px circle at var(--mx, 50%) var(--my, 25%),
+        rgba(255, 255, 255, 0.9),
+        rgba(186, 230, 253, 0.22) 50%,
         transparent 80%
       );
       opacity: 0;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.28s ease;
       pointer-events: none;
     }
 
@@ -175,41 +191,40 @@
       box-shadow:
         0 12px 26px -6px rgba(15, 23, 42, 0.12),
         inset 0 2px 2px rgba(255, 255, 255, 1),
-        inset 0 -1.5px 3px rgba(99, 102, 241, 0.15);
+        inset 0 -1.5px 3px rgba(56, 189, 248, 0.18);
     }
 
-    /* Compression élastique type goutte d'eau au toucher */
     .liquid-btn:active {
-      transform: scaleX(1.035) scaleY(0.94);
+      transform: scaleX(1.04) scaleY(0.93);
       transition: transform 0.12s cubic-bezier(0.2, 0, 0, 1);
     }
 
-    /* Déclenchement programmatique de l'onde élastique */
     .liquid-drop-bounce {
-      animation: waterDropSquish 0.55s var(--liquid-spring);
+      animation: waterDropSquish 0.56s var(--liquid-spring);
     }
 
     @keyframes waterDropSquish {
       0%   { transform: scale(1, 1); }
-      25%  { transform: scale(1.055, 0.925); }
-      55%  { transform: scale(0.975, 1.03); }
-      80%  { transform: scale(1.012, 0.99); }
+      24%  { transform: scale(1.06, 0.92); }
+      52%  { transform: scale(0.97, 1.035); }
+      78%  { transform: scale(1.015, 0.988); }
       100% { transform: scale(1, 1); }
     }
 
-    /* Onde de choc réfractive (ripple goutte d'eau) */
+    /* Onde réfractive de goutte d'eau au point d'impact */
     .water-ripple {
       position: absolute;
       border-radius: 9999px;
       transform: translate(-50%, -50%) scale(0);
       background: radial-gradient(
         circle,
-        rgba(255, 255, 255, 0.92) 0%,
-        rgba(186, 230, 253, 0.55) 45%,
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(186, 230, 253, 0.65) 45%,
         rgba(255, 255, 255, 0) 75%
       );
-      box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.9);
+      box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.95);
       pointer-events: none;
+      z-index: 2;
       animation: waterRippleExpand 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
@@ -220,39 +235,59 @@
         opacity: 0.95;
       }
       100% {
-        width: 260px;
-        height: 260px;
+        width: 240px;
+        height: 240px;
         opacity: 0;
       }
     }
 
-    /* Variante bouton actif / accentué en verre teinté */
+    /* Gouttelette qui rebondit au point d'impact */
+    .water-droplet-bead {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 30%, #ffffff, rgba(186, 230, 253, 0.85));
+      box-shadow: 0 2px 8px rgba(14, 165, 233, 0.35), inset 0 1px 1px #ffffff;
+      pointer-events: none;
+      z-index: 3;
+      transform: translate(-50%, -50%) scale(0.2);
+      animation: dropletBeadHop 0.56s var(--liquid-spring) forwards;
+    }
+
+    @keyframes dropletBeadHop {
+      0%   { transform: translate(-50%, -50%) scale(0.25, 0.25); opacity: 1; }
+      45%  { transform: translate(-50%, -95%) scale(1.25, 0.82); opacity: 0.95; }
+      75%  { transform: translate(-50%, -48%) scale(0.88, 1.15); opacity: 0.65; }
+      100% { transform: translate(-50%, -50%) scale(1.65, 1.65); opacity: 0; }
+    }
+
     .liquid-btn-primary {
-      background: linear-gradient(145deg, rgba(15, 23, 42, 0.88) 0%, rgba(30, 41, 59, 0.82) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: linear-gradient(150deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.84) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.5);
       box-shadow:
         0 10px 28px -6px rgba(15, 23, 42, 0.28),
         inset 0 1.5px 1.5px rgba(255, 255, 255, 0.45);
       color: #ffffff;
     }
+
     .liquid-btn-primary::before {
       background: radial-gradient(
-        110px circle at var(--mx, 50%) var(--my, 30%),
+        115px circle at var(--mx, 50%) var(--my, 25%),
         rgba(255, 255, 255, 0.35),
         transparent 75%
       );
     }
 
     .liquid-tab-active {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.72) 100%);
+      background: linear-gradient(150deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.75) 100%);
       border: 1px solid #ffffff;
       box-shadow:
         0 6px 18px -4px rgba(15, 23, 42, 0.1),
-        inset 0 1px 1px #ffffff;
+        inset 0 1.5px 1.5px #ffffff;
       color: #0f172a;
     }
 
-    /* Scrollbar ultra-discrète */
     ::-webkit-scrollbar {
       width: 5px;
       height: 5px;
@@ -265,17 +300,16 @@
       border-radius: 9999px;
     }
 
-    /* Halo doux de la roue */
     .wheel-glass-frame {
-      background: rgba(255, 255, 255, 0.42);
-      backdrop-filter: blur(20px);
-      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.48);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
       box-shadow:
         0 25px 60px -15px rgba(15, 23, 42, 0.14),
-        inset 0 2px 4px rgba(255, 255, 255, 0.95);
+        inset 0 2px 4px rgba(255, 255, 255, 0.96);
     }
 
-    /* Rebond du pointeur */
     @keyframes pointerTick {
       0% { transform: translateX(-50%) rotate(0deg); }
       35% { transform: translateX(-50%) rotate(-22deg); }
@@ -285,7 +319,6 @@
       animation: pointerTick 0.14s var(--liquid-spring);
     }
 
-    /* Mode Plein Écran Épuré */
     body.presentation-mode header,
     body.presentation-mode #sidebar-panel,
     body.presentation-mode #wheel-tabs-bar {
@@ -301,13 +334,12 @@
       display: flex !important;
     }
 
-    /* Range slider minimaliste Apple */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
       height: 6px;
       border-radius: 9999px;
-      background: rgba(148, 163, 184, 0.28);
+      background: rgba(148, 163, 184, 0.3);
       outline: none;
     }
     input[type="range"]::-webkit-slider-thumb {
@@ -332,7 +364,7 @@
   <!-- Orbes lumineux d'ambiance -->
   <div class="ambient-orb w-96 h-96 bg-sky-300/40 -top-20 -left-20"></div>
   <div class="ambient-orb w-96 h-96 bg-indigo-300/35 top-1/3 -right-24" style="animation-delay: -5s;"></div>
-  <div class="ambient-orb w-80 h-80 bg-rose-200/40 bottom-0 left-1/4" style="animation-delay: -10s;"></div>
+  <div class="ambient-orb w-80 h-80 bg-rose-200/45 bottom-0 left-1/4" style="animation-delay: -10s;"></div>
 
   <!-- Canvas Confettis -->
   <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
@@ -340,52 +372,41 @@
   <!-- Bouton Quitter Plein Écran -->
   <button id="exit-presentation-btn" onclick="togglePresentationMode()" class="liquid-btn hidden fixed top-5 right-5 z-40 items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold text-slate-800">
     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-    <span>Quitter le mode plein écran</span>
+    <span>Quitter le plein écran</span>
   </button>
 
-  <!-- EN-TÊTE MINIMALISTE AVEC LOGO SQUIRCLE INTÉGRÉ -->
+  <!-- EN-TÊTE MINIMALISTE AVEC LOGO VECTORIEL SUR MESURE -->
   <header class="relative z-20 pt-4 px-4 sm:px-8">
     <div class="max-w-6xl mx-auto liquid-panel rounded-[26px] px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      
-      <!-- Logo Squircle Apple Liquid Glass intégré en SVG -->
-      <div class="flex items-center gap-3.5">
-        <div class="w-10 h-10 rounded-[13px] bg-white/85 border border-white shadow-sm flex items-center justify-center relative overflow-hidden">
-          <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo SpinForge">
+
+      <!-- Logo vectoriel SVG sur mesure -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-[13px] bg-white/90 border border-white shadow-sm flex items-center justify-center relative overflow-hidden">
+          <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Roue & Choix">
             <defs>
-              <linearGradient id="appleWheelGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+              <linearGradient id="headerWheelGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#38BDF8"/>
                 <stop offset="35%" stop-color="#818CF8"/>
                 <stop offset="70%" stop-color="#F472B6"/>
                 <stop offset="100%" stop-color="#FBBF24"/>
               </linearGradient>
-              <radialGradient id="glassCenter" cx="35%" cy="30%" r="70%">
+              <radialGradient id="headerHubGrad" cx="35%" cy="30%" r="70%">
                 <stop offset="0%" stop-color="#FFFFFF"/>
                 <stop offset="100%" stop-color="#E2E8F0"/>
               </radialGradient>
             </defs>
-            <!-- Anneau chromatique épuré -->
-            <circle cx="32" cy="34" r="22" stroke="url(#appleWheelGrad)" stroke-width="8.5" stroke-linecap="round"/>
-            <!-- Séparateurs fins -->
-            <line x1="32" y1="12" x2="32" y2="56" stroke="#FFFFFF" stroke-width="1.6" opacity="0.85"/>
-            <line x1="10" y1="34" x2="54" y2="34" stroke="#FFFFFF" stroke-width="1.6" opacity="0.85"/>
-            <!-- Moyeu central en verre -->
-            <circle cx="32" cy="34" r="7.5" fill="url(#glassCenter)" stroke="#0F172A" stroke-width="2"/>
-            <!-- Goutte/Aiguille supérieure minimaliste -->
+            <circle cx="32" cy="34" r="21" stroke="url(#headerWheelGrad)" stroke-width="8" stroke-linecap="round"/>
+            <line x1="32" y1="13" x2="32" y2="55" stroke="#FFFFFF" stroke-width="1.6" opacity="0.85"/>
+            <line x1="11" y1="34" x2="53" y2="34" stroke="#FFFFFF" stroke-width="1.6" opacity="0.85"/>
+            <circle cx="32" cy="34" r="7" fill="url(#headerHubGrad)" stroke="#0F172A" stroke-width="2"/>
             <path d="M32 3C32 3 27.5 9.5 27.5 12C27.5 14.5 29.5 16.5 32 16.5C34.5 16.5 36.5 14.5 36.5 12C36.5 9.5 32 3 32 3Z" fill="#0F172A"/>
           </svg>
         </div>
-        <div>
-          <h1 class="text-base font-bold tracking-tight text-slate-900 leading-none">SpinForge</h1>
-        </div>
+        <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-none">Roue &amp; Choix</h1>
       </div>
 
-      <!-- Actions essentielles (Son, Sauvegarde JSON, Réglages, Plein écran) -->
+      <!-- Boutons d'action -->
       <div class="flex items-center gap-2">
-        <a id="github-app-download-link" href="" download class="liquid-btn hidden px-3.5 py-2 rounded-full text-xs font-semibold items-center gap-1.5">
-          <svg class="w-4 h-4 text-sky-600" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/></svg>
-          <span>Télécharger</span>
-        </a>
-
         <button id="sound-toggle-btn" onclick="toggleSound()" title="Activer ou couper le son" class="liquid-btn px-3 py-2 rounded-full text-xs font-medium flex items-center gap-1.5">
           <svg id="icon-sound-on" class="w-4 h-4 text-slate-800" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
           <svg id="icon-sound-off" class="w-4 h-4 text-slate-400 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg>
@@ -407,19 +428,14 @@
   <!-- BARRE FLOTTANTE MULTI-ROUES & DUPLICATION -->
   <nav id="wheel-tabs-bar" class="relative z-10 pt-3 px-4 sm:px-8">
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
-      
-      <!-- Onglets des roues en pilules de verre -->
-      <div id="wheels-list" class="flex items-center gap-2 overflow-x-auto py-1 max-w-full">
-        <!-- Généré dynamiquement -->
-      </div>
+      <div id="wheels-list" class="flex items-center gap-2 overflow-x-auto py-1 max-w-full"></div>
 
-      <!-- Boutons d'action : Nouvelle roue & Dupliquer -->
       <div class="flex items-center gap-2 shrink-0">
         <button onclick="createNewWheel('text')" class="liquid-btn px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5">
           <span class="text-sky-600 font-bold">+</span>
           <span>Nouvelle roue</span>
         </button>
-        <button onclick="duplicateActiveWheel()" title="Dupliquer la roue actuelle" class="liquid-btn px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5">
+        <button onclick="duplicateActiveWheel()" title="Dupliquer la roue active" class="liquid-btn px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5">
           <svg class="w-3.5 h-3.5 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
           <span>Dupliquer</span>
         </button>
@@ -427,24 +443,19 @@
     </div>
   </nav>
 
-  <!-- ESPACE PRINCIPAL ÉPURÉ -->
+  <!-- ESPACE PRINCIPAL -->
   <main id="main-workspace" class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
 
-    <!-- COLONNE GAUCHE : SCÈNE DE LA ROUE (7 colonnes) -->
+    <!-- COLONNE GAUCHE : SCÈNE DE LA ROUE -->
     <section class="lg:col-span-7 flex flex-col items-center justify-center">
-      
-      <!-- Titre éditable discret au-dessus de la roue -->
       <div class="w-full max-w-[460px] flex items-center justify-between gap-2 mb-4 px-1">
-        <input id="active-wheel-title" type="text" onchange="renameActiveWheel(this.value)" class="bg-transparent hover:bg-white/40 focus:bg-white/75 text-lg sm:text-xl font-bold tracking-tight text-slate-900 px-3 py-1 rounded-2xl border border-transparent focus:border-white outline-none transition w-full" placeholder="Nom de la roue..." />
+        <input id="active-wheel-title" type="text" onchange="renameActiveWheel(this.value)" class="bg-transparent hover:bg-white/45 focus:bg-white/80 text-lg sm:text-xl font-bold tracking-tight text-slate-900 px-3 py-1 rounded-2xl border border-transparent focus:border-white outline-none transition w-full" placeholder="Nom de la roue..." />
         <span id="wheel-count-badge" class="text-xs font-semibold px-3 py-1 rounded-full liquid-panel text-slate-600 shrink-0">
           0 parts
         </span>
       </div>
 
-      <!-- Cadre Verre & Canvas de la Roue -->
       <div id="wheel-stage" class="relative w-full max-w-[450px] aspect-square rounded-full wheel-glass-frame p-3.5 flex items-center justify-center select-none">
-        
-        <!-- Pointeur Goutte d'eau supérieure -->
         <div id="wheel-pointer" class="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 pointer-events-none origin-top drop-shadow-[0_6px_12px_rgba(15,23,42,0.22)]">
           <svg width="36" height="44" viewBox="0 0 36 44" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M18 42C18 42 32 23.5 32 14.5C32 6.76801 25.732 2 18 2C10.268 2 4 6.76801 4 14.5C4 23.5 18 42 18 42Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/>
@@ -452,17 +463,14 @@
           </svg>
         </div>
 
-        <!-- Canvas Haute Résolution -->
         <canvas id="wheel-canvas" onclick="spinWheel()" class="w-full h-full rounded-full cursor-pointer"></canvas>
 
-        <!-- Bouton Central Liquid Glass "Tourner" -->
         <button id="spin-center-btn" onclick="spinWheel()" class="liquid-btn absolute z-20 w-20 h-20 sm:w-24 sm:h-24 rounded-full flex flex-col items-center justify-center shadow-xl">
           <span class="text-sm sm:text-base font-bold tracking-tight text-slate-900">Tourner</span>
           <span class="text-[10px] font-medium text-slate-500 mt-0.5">Espace</span>
         </button>
       </div>
 
-      <!-- Indicateur discret du dernier gagnant -->
       <div class="mt-5 flex items-center gap-3">
         <div class="liquid-panel px-4 py-2 rounded-full text-xs text-slate-600 flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
@@ -471,79 +479,88 @@
       </div>
     </section>
 
-    <!-- COLONNE DROITE : PANNEAU DE CONTRÔLE MINIMALISTE EN VERRE (5 colonnes) -->
+    <!-- COLONNE DROITE : PANNEAU DE CONTRÔLE EN VERRE -->
     <aside id="sidebar-panel" class="lg:col-span-5 liquid-panel rounded-[30px] p-5 sm:p-6 flex flex-col gap-5">
-      
-      <!-- Sélecteur Segmenté iOS 27 (Texte/Chiffres vs Images) -->
-      <div class="p-1.5 rounded-full bg-slate-900/5 border border-white/70 grid grid-cols-2 gap-1.5">
+
+      <!-- Sélecteur de mode : Noms & Chiffres / Images -->
+      <div class="p-1.5 rounded-full bg-slate-900/5 border border-white/75 grid grid-cols-2 gap-1.5">
         <button onclick="changeWheelType('text')" id="mode-switch-text" class="liquid-btn py-2 px-4 rounded-full text-xs font-semibold transition">
-          Noms & Chiffres
+          Noms &amp; Chiffres
         </button>
         <button onclick="changeWheelType('image')" id="mode-switch-image" class="liquid-btn py-2 px-4 rounded-full text-xs font-semibold transition">
           Images
         </button>
       </div>
 
-      <!-- ÉDITEUR MODE NOMS & CHIFFRES -->
+      <!-- MODE NOMS & CHIFFRES -->
       <div id="editor-text-section" class="space-y-4">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold text-slate-500">Liste des éléments (1 par ligne)</span>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-semibold text-slate-500">Éléments (1 par ligne)</span>
           <div class="flex items-center gap-1.5">
             <button onclick="shuffleItems()" class="liquid-btn px-2.5 py-1 rounded-full text-[11px] font-medium">Mélanger</button>
             <button onclick="sortItems()" class="liquid-btn px-2.5 py-1 rounded-full text-[11px] font-medium">Trier</button>
-            <button onclick="removeDuplicates()" class="liquid-btn px-2.5 py-1 rounded-full text-[11px] font-medium">Dédoublonner</button>
+            <button onclick="removeDuplicates()" class="liquid-btn px-2.5 py-1 rounded-full text-[11px] font-medium">Doublons</button>
           </div>
         </div>
 
-        <textarea id="bulk-text-input" rows="8" oninput="handleBulkTextChange(this.value)" class="w-full bg-white/65 focus:bg-white/90 border border-white/90 focus:border-sky-400/60 rounded-2xl p-3.5 text-sm text-slate-900 placeholder-slate-400 outline-none transition leading-relaxed shadow-inner" placeholder="Entrez des noms, des numéros, des idées..."></textarea>
+        <textarea id="bulk-text-input" rows="7" oninput="handleBulkTextChange(this.value)" class="w-full bg-white/65 focus:bg-white/90 border border-white/90 focus:border-sky-400/60 rounded-2xl p-3.5 text-sm text-slate-900 placeholder-slate-400 outline-none transition leading-relaxed shadow-inner" placeholder="Entrez des noms, des chiffres, des choix..."></textarea>
 
-        <!-- Générateur rapide de chiffres minimaliste -->
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-          <span class="text-xs font-medium text-slate-500">Suites rapides :</span>
-          <div class="flex items-center gap-1.5">
-            <button onclick="generateNumberSequence(1, 10)" class="liquid-btn px-3 py-1 rounded-full text-xs font-semibold">1–10</button>
-            <button onclick="generateNumberSequence(1, 50)" class="liquid-btn px-3 py-1 rounded-full text-xs font-semibold">1–50</button>
-            <button onclick="generateNumberSequence(1, 100)" class="liquid-btn px-3 py-1 rounded-full text-xs font-semibold">1–100</button>
+        <!-- Générateur de suites (1-10, 1-50, 1-100 ou plage personnalisée) -->
+        <div class="space-y-2 pt-1">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-medium text-slate-500">Suites rapides :</span>
+            <div class="flex items-center gap-1.5">
+              <button onclick="generateNumberSequence(1, 10)" class="liquid-btn px-3 py-1 rounded-full text-xs font-semibold">1–10</button>
+              <button onclick="generateNumberSequence(1, 50)" class="liquid-btn px-3 py-1 rounded-full text-xs font-semibold">1–50</button>
+              <button onclick="generateNumberSequence(1, 100)" class="liquid-btn px-3 py-1 rounded-full text-xs font-semibold">1–100</button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <input id="custom-range-start" type="number" value="1" class="w-20 bg-white/70 border border-white/90 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-800 outline-none focus:border-sky-400" aria-label="Début de plage" />
+            <span class="text-xs text-slate-400 font-medium">à</span>
+            <input id="custom-range-end" type="number" value="20" class="w-20 bg-white/70 border border-white/90 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-800 outline-none focus:border-sky-400" aria-label="Fin de plage" />
+            <button onclick="generateCustomRange()" class="liquid-btn flex-1 py-1.5 px-3 rounded-xl text-xs font-semibold">
+              Générer plage
+            </button>
           </div>
         </div>
       </div>
 
-      <!-- ÉDITEUR MODE IMAGES -->
+      <!-- MODE IMAGES -->
       <div id="editor-image-section" class="hidden space-y-4">
-        <label id="image-dropzone" class="flex flex-col items-center justify-center w-full h-32 rounded-2xl border-2 border-dashed border-slate-300/80 hover:border-sky-400 bg-white/45 hover:bg-white/75 cursor-pointer transition p-4 text-center">
+        <label id="image-dropzone" class="flex flex-col items-center justify-center w-full h-32 rounded-2xl border-2 border-dashed border-slate-300/85 hover:border-sky-400 bg-white/50 hover:bg-white/80 cursor-pointer transition p-4 text-center">
           <div class="w-9 h-9 rounded-full bg-white shadow-sm flex items-center justify-center mb-2">
             <svg class="w-5 h-5 text-sky-600" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
           </div>
-          <span class="text-xs font-semibold text-slate-800">Ajouter des images</span>
+          <span class="text-xs font-semibold text-slate-800">Importer des images</span>
           <span class="text-[11px] text-slate-500 mt-0.5">Glissez vos fichiers ou cliquez ici</span>
           <input type="file" id="image-file-input" accept="image/*" multiple onchange="handleImageUpload(event)" class="hidden" />
         </label>
 
         <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold text-slate-500">Images sélectionnées</span>
+          <span class="text-xs font-semibold text-slate-500">Images de la roue</span>
           <button onclick="clearAllImages()" class="text-xs font-medium text-rose-600 hover:underline">Tout effacer</button>
         </div>
 
-        <div id="image-items-list" class="grid grid-cols-2 gap-2.5 max-h-64 overflow-y-auto pr-1">
-          <!-- Vignettes d'images générées dynamiquement -->
-        </div>
+        <div id="image-items-list" class="grid grid-cols-2 gap-2.5 max-h-64 overflow-y-auto pr-1"></div>
       </div>
 
-      <!-- Bouton principal d'action en bas du panneau -->
+      <!-- Bouton principal de lancement -->
       <button onclick="spinWheel()" class="liquid-btn liquid-btn-primary w-full py-3.5 rounded-2xl text-sm font-semibold tracking-wide flex items-center justify-center gap-2">
-        <span>Lancer le tirage</span>
+        <span>Lancer la rotation</span>
       </button>
     </aside>
   </main>
 
-  <!-- TIROIR LATÉRAL GLISSANT DES PARAMÈTRES & HISTORIQUE (Design Épuré iOS 27) -->
+  <!-- TIROIR LATÉRAL DES PARAMÈTRES -->
   <div id="settings-backdrop" onclick="closeSettingsDrawer()" class="fixed inset-0 z-40 bg-slate-900/20 backdrop-blur-xs hidden transition-opacity"></div>
   <aside id="settings-drawer" class="fixed top-3 right-3 bottom-3 z-50 w-full max-w-md liquid-panel-strong rounded-[30px] p-6 flex flex-col justify-between transform translate-x-[110%] transition-transform duration-500 ease-out overflow-hidden">
-    
+
     <div class="flex items-center justify-between pb-4 border-b border-slate-200/70">
       <div>
-        <h2 class="text-base font-bold text-slate-900">Paramètres & Historique</h2>
-        <p class="text-xs text-slate-500">Personnalisez la physique et les règles</p>
+        <h2 class="text-base font-bold text-slate-900">Paramètres</h2>
+        <p class="text-xs text-slate-500">Réglages de la roue active</p>
       </div>
       <button onclick="closeSettingsDrawer()" class="liquid-btn w-9 h-9 rounded-full flex items-center justify-center text-slate-700">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -551,8 +568,8 @@
     </div>
 
     <div class="flex-1 overflow-y-auto py-4 space-y-6 pr-1">
-      
-      <!-- 1. Physique de rotation -->
+
+      <!-- Durée et tours minimum -->
       <div class="space-y-4">
         <div class="space-y-2">
           <div class="flex justify-between text-xs font-semibold">
@@ -567,19 +584,19 @@
             <span class="text-slate-700">Tours minimum</span>
             <span id="setting-spins-val" class="text-sky-600">8 tours</span>
           </div>
-          <input type="range" id="setting-spins" min="3" max="20" step="1" value="8" oninput="updateWheelSetting('minSpins', parseInt(this.value))" class="w-full" />
+          <input type="range" id="setting-spins" min="3" max="20" step="1" value="8" oninput="updateWheelSetting('minSpins', parseInt(this.value, 10))" class="w-full" />
         </div>
       </div>
 
-      <!-- 2. Règles du jeu (Interrupteurs iOS) -->
+      <!-- Interrupteurs -->
       <div class="bg-white/60 border border-white rounded-2xl p-4 space-y-3.5">
         <div class="flex items-center justify-between">
           <div>
             <p class="text-xs font-semibold text-slate-800">Élimination automatique</p>
-            <p class="text-[11px] text-slate-500">Retire le gagnant après chaque tour</p>
+            <p class="text-[11px] text-slate-500">Retire l'élément tiré après chaque tour</p>
           </div>
           <label class="relative inline-flex items-center cursor-pointer">
-            <input type="checkbox" id="setting-auto-remove" onchange="updateWheelSetting('autoRemove', this.checked)" class="sr-only peer">
+            <input type="checkbox" id="setting-auto-remove" onchange="updateWheelSetting('autoRemove', this.checked)" class="sr-only peer" />
             <div class="w-11 h-6 bg-slate-300/80 rounded-full peer peer-checked:after:translate-x-5 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:shadow-sm after:transition-all peer-checked:bg-emerald-500"></div>
           </label>
         </div>
@@ -587,10 +604,10 @@
         <div class="flex items-center justify-between pt-3 border-t border-slate-200/60">
           <div>
             <p class="text-xs font-semibold text-slate-800">Confettis de victoire</p>
-            <p class="text-[11px] text-slate-500">Animation festive lors du résultat</p>
+            <p class="text-[11px] text-slate-500">Animation festive à l'arrivée</p>
           </div>
           <label class="relative inline-flex items-center cursor-pointer">
-            <input type="checkbox" id="setting-confetti" checked onchange="updateWheelSetting('confetti', this.checked)" class="sr-only peer">
+            <input type="checkbox" id="setting-confetti" checked onchange="updateWheelSetting('confetti', this.checked)" class="sr-only peer" />
             <div class="w-11 h-6 bg-slate-300/80 rounded-full peer peer-checked:after:translate-x-5 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:shadow-sm after:transition-all peer-checked:bg-emerald-500"></div>
           </label>
         </div>
@@ -598,37 +615,37 @@
         <div class="flex items-center justify-between pt-3 border-t border-slate-200/60">
           <div>
             <p class="text-xs font-semibold text-slate-800">Afficher les probabilités (%)</p>
-            <p class="text-[11px] text-slate-500">Indique les chances sur chaque part</p>
+            <p class="text-[11px] text-slate-500">Affiche le pourcentage de chances sur chaque part</p>
           </div>
           <label class="relative inline-flex items-center cursor-pointer">
-            <input type="checkbox" id="setting-show-pct" onchange="updateWheelSetting('showPercentages', this.checked)" class="sr-only peer">
+            <input type="checkbox" id="setting-show-pct" onchange="updateWheelSetting('showPercentages', this.checked)" class="sr-only peer" />
             <div class="w-11 h-6 bg-slate-300/80 rounded-full peer peer-checked:after:translate-x-5 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:shadow-sm after:transition-all peer-checked:bg-emerald-500"></div>
           </label>
         </div>
       </div>
 
-      <!-- 3. Thème de couleurs -->
+      <!-- Palette de couleurs -->
       <div class="space-y-2">
         <span class="text-xs font-semibold text-slate-700">Palette de couleurs</span>
         <div class="grid grid-cols-2 gap-2" id="palette-selector"></div>
       </div>
 
-      <!-- 4. Pondération des parts -->
+      <!-- Pondération / Chances par part -->
       <div class="space-y-2">
-        <span class="text-xs font-semibold text-slate-700">Probabilités / Poids des parts</span>
+        <span class="text-xs font-semibold text-slate-700">Pondération (chances) par part</span>
         <div id="weights-list-container" class="space-y-1.5 max-h-40 overflow-y-auto pr-1"></div>
       </div>
 
-      <!-- 5. Historique récent -->
+      <!-- Historique -->
       <div class="space-y-2">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold text-slate-700">Historique des tirages</span>
+          <span class="text-xs font-semibold text-slate-700">Historique</span>
           <button onclick="clearHistory()" class="text-[11px] font-medium text-slate-400 hover:text-rose-600">Effacer</button>
         </div>
-        <div id="history-list" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
+        <div id="history-list" class="space-y-1.5 max-h-36 overflow-y-auto"></div>
       </div>
 
-      <!-- 6. Sauvegarde JSON & Gestion de roue -->
+      <!-- Export / Import JSON & Gestion de la roue -->
       <div class="pt-3 border-t border-slate-200/70 space-y-2.5">
         <div class="grid grid-cols-2 gap-2">
           <button onclick="exportConfigJSON()" class="liquid-btn py-2 px-3 rounded-xl text-xs font-semibold">Exporter JSON</button>
@@ -649,19 +666,19 @@
     </div>
   </aside>
 
-  <!-- MODALE GAGNANT EN VERRE LIQUID GLASS -->
+  <!-- MODALE DE RÉSULTAT -->
   <div id="winner-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/25 backdrop-blur-md p-4">
-    <div class="liquid-panel-strong rounded-[34px] max-w-sm w-full p-7 text-center relative overflow-hidden transform transition-all">
-      <span class="inline-block text-[11px] font-semibold uppercase tracking-widest px-3 py-1 rounded-full bg-white/80 text-slate-600 border border-white mb-4">
+    <div class="liquid-panel-strong rounded-[34px] max-w-sm w-full p-7 text-center relative overflow-hidden">
+      <span class="inline-block text-[11px] font-semibold uppercase tracking-widest px-3 py-1 rounded-full bg-white/85 text-slate-600 border border-white mb-4">
         Résultat
       </span>
 
       <div id="winner-image-wrapper" class="hidden mb-4 flex justify-center">
-        <img id="winner-image-preview" src="" alt="Gagnant" class="w-28 h-28 object-cover rounded-3xl border-4 border-white shadow-lg" />
+        <img id="winner-image-preview" src="" alt="Résultat" class="w-28 h-28 object-cover rounded-3xl border-4 border-white shadow-lg" />
       </div>
 
       <h2 id="winner-text-display" class="text-2xl sm:text-3xl font-bold text-slate-900 break-words mb-1.5">
-        Gagnant
+        Résultat
       </h2>
       <p id="winner-subtext" class="text-xs text-slate-500 mb-6">Tirage terminé</p>
 
@@ -670,31 +687,25 @@
           Continuer
         </button>
         <button id="modal-remove-winner-btn" onclick="removeCurrentWinnerAndClose()" class="liquid-btn liquid-btn-primary flex-1 py-2.5 px-4 rounded-2xl text-xs font-semibold">
-          Retirer
+          Éliminer
         </button>
       </div>
     </div>
   </div>
 
-  <!-- NOTIFICATION TOAST EN VERRE -->
+  <!-- CONTENEUR DE NOTIFICATIONS -->
   <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none"></div>
 
   <script>
     /**
-     * ============================================================================
-     * SPINFORGE — LIQUID GLASS iOS 27 EDITION (100% AUTONOME POUR GITHUB PAGES)
-     * ============================================================================
+     * Roue & Choix — Application autonome pour GitHub Pages
      */
 
-    const STORAGE_KEY = 'spinforge_ios27_v1';
+    const STORAGE_KEY = 'roue_et_choix_v1';
 
-    // Renseignez ici l'URL de téléchargement de l'application sur GitHub (ex. release .zip ou lien brut index.html)
-    const GITHUB_APP_DOWNLOAD_URL = document.querySelector('meta[name="app-download-url"]')?.content?.trim() || '';
-
-    // Palettes harmonieuses adaptées au design lumineux Liquid Glass
     const COLOR_PALETTES = {
       iosPastel: {
-        name: 'Apple Pastel',
+        name: 'Pastel Verre',
         colors: ['#7DD3FC', '#C4B5FD', '#F9A8D4', '#6EE7B7', '#FDE047', '#FDBA74', '#93C5FD', '#FCA5A5']
       },
       vibrant: {
@@ -721,20 +732,17 @@
     let isSpinning = false;
     let lastTickIndex = -1;
     let lastWinningItem = null;
-    let loadedImagesCache = new Map();
+    const loadedImagesCache = new Map();
     let audioCtx = null;
     let lastPointerMoveTime = 0;
 
     /**
-     * ============================================================================
-     * PHYSIQUE INTERACTIVE "GOUTTE D'EAU" iOS 27 SUR TOUS LES BOUTONS EN VERRE
-     * ============================================================================
+     * Animation goutte d'eau (onde réfractive + gouttelette qui rebondit + reflet)
      */
     function initLiquidGlassPhysics() {
       const supportsHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // Suivi de la lumière spéculaire throttlé à ~60fps sur périphériques avec pointeur précis
       if (supportsHover && !reducedMotion) {
         document.addEventListener('pointermove', (e) => {
           if (e.pointerType !== 'mouse') return;
@@ -752,36 +760,43 @@
         }, { passive: true });
       }
 
-      // Onde réfractive et rebond élastique au clic / toucher (limité à 3 ondes simultanées)
       document.addEventListener('pointerdown', (e) => {
         const btn = e.target.closest('.liquid-btn');
         if (!btn) return;
 
         if (!reducedMotion) {
-          const activeRipples = btn.querySelectorAll('.water-ripple');
-          if (activeRipples.length >= 3) {
-            activeRipples[0].remove();
-          }
-
           const rect = btn.getBoundingClientRect();
+          const x = e.clientX || (rect.left + rect.width / 2);
+          const y = e.clientY || (rect.top + rect.height / 2);
+
+          const activeRipples = btn.querySelectorAll('.water-ripple');
+          if (activeRipples.length >= 3) activeRipples[0].remove();
+
+          const activeBeads = btn.querySelectorAll('.water-droplet-bead');
+          if (activeBeads.length >= 3) activeBeads[0].remove();
+
           const ripple = document.createElement('span');
           ripple.className = 'water-ripple';
-          ripple.style.left = `${e.clientX - rect.left}px`;
-          ripple.style.top = `${e.clientY - rect.top}px`;
+          ripple.style.left = `${x - rect.left}px`;
+          ripple.style.top = `${y - rect.top}px`;
           btn.appendChild(ripple);
+
+          const bead = document.createElement('span');
+          bead.className = 'water-droplet-bead';
+          bead.style.left = `${x - rect.left}px`;
+          bead.style.top = `${y - rect.top}px`;
+          btn.appendChild(bead);
 
           btn.classList.remove('liquid-drop-bounce');
           void btn.offsetWidth;
           btn.classList.add('liquid-drop-bounce');
 
           ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
+          bead.addEventListener('animationend', () => bead.remove(), { once: true });
         }
       }, { passive: true });
     }
 
-    /**
-     * Création d'une roue par défaut
-     */
     function createDefaultWheel(type = 'text', customName = null) {
       const id = 'wheel_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6);
       if (type === 'image') {
@@ -811,8 +826,8 @@
           { id: 'i2', label: 'Lucas', weight: 1, image: null },
           { id: 'i3', label: 'Chloé', weight: 1, image: null },
           { id: 'i4', label: 'Nathan', weight: 1, image: null },
-          { id: 'i5', label: '100', weight: 1, image: null },
-          { id: 'i6', label: 'Bonus', weight: 1, image: null }
+          { id: 'i5', label: '10', weight: 1, image: null },
+          { id: 'i6', label: '25', weight: 1, image: null }
         ],
         eliminatedItems: [],
         history: [],
@@ -829,7 +844,6 @@
 
     window.onload = function () {
       initLiquidGlassPhysics();
-      initGitHubDownloadLink();
       loadState();
       renderPaletteSelector();
       syncUIWithActiveWheel();
@@ -862,8 +876,8 @@
         }
       } catch (err) {}
 
-      const w1 = createDefaultWheel('text', 'Noms & Lots');
-      const w2 = createDefaultWheel('text', 'Chiffres 1 à 10');
+      const w1 = createDefaultWheel('text', 'Noms & Chiffres');
+      const w2 = createDefaultWheel('text', 'Nombres 1 à 10');
       w2.items = Array.from({ length: 10 }, (_, i) => ({
         id: 'n_' + (i + 1),
         label: String(i + 1),
@@ -881,7 +895,7 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (err) {
-        showToast('Mémoire locale pleine.');
+        showToast('Espace de stockage saturé');
       }
     }
 
@@ -890,9 +904,7 @@
     }
 
     /**
-     * ============================================================================
-     * GESTION MULTI-ROUES & DUPLICATION
-     * ============================================================================
+     * Multi-roues & Duplication
      */
     function renderWheelTabs() {
       const container = document.getElementById('wheels-list');
@@ -905,7 +917,6 @@
         btn.className = `liquid-btn px-4 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 shrink-0 ${
           isActive ? 'liquid-tab-active ring-2 ring-sky-400/40' : 'opacity-75 hover:opacity-100'
         }`;
-
         btn.innerHTML = `<span>${escapeHTML(wheel.name)}</span><span class="text-[10px] text-slate-400">${wheel.items.length}</span>`;
         container.appendChild(btn);
       });
@@ -928,7 +939,7 @@
       currentRotation = 0;
       saveState();
       syncUIWithActiveWheel();
-      showToast(`Nouvelle roue créée`);
+      showToast('Nouvelle roue créée');
     }
 
     function duplicateActiveWheel() {
@@ -949,7 +960,7 @@
       currentRotation = 0;
       saveState();
       syncUIWithActiveWheel();
-      showToast(`Roue dupliquée`);
+      showToast('Roue dupliquée');
     }
 
     function renameActiveWheel(newName) {
@@ -964,7 +975,7 @@
     function deleteActiveWheel() {
       if (isSpinning) return;
       if (appState.wheels.length <= 1) {
-        showToast('Conservez au moins une roue.');
+        showToast('Gardez au moins une roue');
         return;
       }
       const active = getActiveWheel();
@@ -974,13 +985,11 @@
       saveState();
       syncUIWithActiveWheel();
       closeSettingsDrawer();
-      showToast(`Roue supprimée`);
+      showToast('Roue supprimée');
     }
 
     /**
-     * ============================================================================
-     * SYNCHRONISATION INTERFACE
-     * ============================================================================
+     * Synchronisation de l'interface
      */
     function syncUIWithActiveWheel() {
       const wheel = getActiveWheel();
@@ -1036,9 +1045,7 @@
     }
 
     /**
-     * ============================================================================
-     * GESTION TEXTE / CHIFFRES & POIDS
-     * ============================================================================
+     * Mode Noms & Chiffres
      */
     function handleBulkTextChange(text) {
       const wheel = getActiveWheel();
@@ -1064,7 +1071,7 @@
       const items = [];
       for (let n = start; n <= end; n++) {
         items.push({
-          id: 'num_' + n,
+          id: 'num_' + n + '_' + Math.random().toString(36).substring(2, 5),
           label: String(n),
           weight: 1,
           image: null
@@ -1073,7 +1080,36 @@
       wheel.items = items;
       saveState();
       syncUIWithActiveWheel();
-      showToast(`Nombres ${start} à ${end} générés`);
+      showToast(`Suite ${start}–${end} générée`);
+    }
+
+    function generateCustomRange() {
+      const startVal = parseInt(document.getElementById('custom-range-start').value, 10);
+      const endVal = parseInt(document.getElementById('custom-range-end').value, 10);
+      if (isNaN(startVal) || isNaN(endVal)) {
+        showToast('Entrez deux nombres valides');
+        return;
+      }
+      if (Math.abs(endVal - startVal) > 250) {
+        showToast('Maximum 250 éléments par plage');
+        return;
+      }
+
+      const wheel = getActiveWheel();
+      const items = [];
+      const step = startVal <= endVal ? 1 : -1;
+      for (let n = startVal; step > 0 ? n <= endVal : n >= endVal; n += step) {
+        items.push({
+          id: 'rng_' + n + '_' + Math.random().toString(36).substring(2, 5),
+          label: String(n),
+          weight: 1,
+          image: null
+        });
+      }
+      wheel.items = items;
+      saveState();
+      syncUIWithActiveWheel();
+      showToast(`Plage ${startVal} à ${endVal} générée`);
     }
 
     function shuffleItems() {
@@ -1104,7 +1140,7 @@
       });
       saveState();
       syncUIWithActiveWheel();
-      showToast('Doublons supprimés');
+      showToast('Doublons retirés');
     }
 
     function renderWeightsList() {
@@ -1114,7 +1150,7 @@
       container.innerHTML = '';
 
       if (wheel.items.length === 0) {
-        container.innerHTML = '<p class="text-[11px] text-slate-400">Aucun élément dans cette roue.</p>';
+        container.innerHTML = '<p class="text-[11px] text-slate-400">Aucun élément.</p>';
         return;
       }
 
@@ -1147,9 +1183,7 @@
     }
 
     /**
-     * ============================================================================
-     * GESTION DES IMAGES
-     * ============================================================================
+     * Mode Images
      */
     function setupImageDropzone() {
       const dropzone = document.getElementById('image-dropzone');
@@ -1196,7 +1230,6 @@
           };
           wheel.items.push(item);
 
-          // Pré-décodage immédiat en mémoire pour éviter toute saccade sur mobile/tablette
           const decodedImg = new Image();
           decodedImg.decoding = 'async';
           decodedImg.src = resizedDataUrl;
@@ -1276,7 +1309,7 @@
         card.innerHTML = `
           <img src="${item.image || ''}" alt="" class="w-10 h-10 rounded-xl object-cover shrink-0 border border-white" />
           <input type="text" value="${escapeHTML(item.label)}" onchange="updateImageLabel(${index}, this.value)" class="flex-1 min-w-0 bg-transparent text-xs font-medium text-slate-800 outline-none" />
-          <button onclick="removeWheelItem(${index})" class="w-6 h-6 rounded-full hover:bg-rose-100 text-slate-400 hover:text-rose-600 flex items-center justify-center transition">×</button>
+          <button onclick="removeWheelItem(${index})" title="Supprimer" class="w-6 h-6 rounded-full hover:bg-rose-100 text-slate-400 hover:text-rose-600 flex items-center justify-center transition">×</button>
         `;
         list.appendChild(card);
       });
@@ -1306,9 +1339,7 @@
     }
 
     /**
-     * ============================================================================
-     * PARAMÈTRES, PALETTES & HISTORIQUE
-     * ============================================================================
+     * Paramètres & Palettes
      */
     function updateWheelSetting(key, value) {
       const wheel = getActiveWheel();
@@ -1378,7 +1409,7 @@
       document.getElementById('last-winner-inline').textContent = history.length > 0 ? history[0].label : 'Aucun';
 
       if (history.length === 0) {
-        list.innerHTML = '<p class="text-[11px] text-slate-400 py-2">Aucun tirage enregistré.</p>';
+        list.innerHTML = '<p class="text-[11px] text-slate-400 py-2">Aucun tirage.</p>';
         return;
       }
 
@@ -1406,9 +1437,7 @@
     }
 
     /**
-     * ============================================================================
-     * MOTEUR DE RENDU CANVAS DE LA ROUE (STYLE ÉPURÉ & LUMINEUX)
-     * ============================================================================
+     * Rendu Canvas Haute DPI plafonné
      */
     function resizeWheelCanvas() {
       const canvas = document.getElementById('wheel-canvas');
@@ -1417,8 +1446,7 @@
 
       const size = container.clientWidth;
       if (size <= 0) return;
-      // Plafonnement à 2.5x pour garder une netteté optimale tout en préservant le GPU sur écrans haute densité
-      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(size * dpr);
       canvas.height = Math.round(size * dpr);
       drawWheel();
@@ -1428,7 +1456,7 @@
       const canvas = document.getElementById('wheel-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      const dpr = window.devicePixelRatio || 1;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const width = canvas.width / dpr;
       const height = canvas.height / dpr;
 
@@ -1447,13 +1475,13 @@
       if (!items || items.length === 0) {
         ctx.beginPath();
         ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
         ctx.fill();
         ctx.fillStyle = '#64748B';
-        ctx.font = '500 14px -apple-system, Inter, sans-serif';
+        ctx.font = '500 14px Inter, -apple-system, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText('Ajoutez des éléments à droite', centerX, centerY - 54);
+        ctx.fillText('Ajoutez des éléments', centerX, centerY - 56);
         ctx.restore();
         return;
       }
@@ -1474,9 +1502,8 @@
         ctx.fillStyle = color;
         ctx.fill();
 
-        // Séparateurs blancs cristallins façon verre dépoli
         ctx.lineWidth = items.length > 40 ? 1 : 2.5;
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.88)';
         ctx.stroke();
 
         ctx.save();
@@ -1502,19 +1529,18 @@
           ctx.drawImage(img, -imgSize / 2, -imgSize / 2, imgSize, imgSize);
           ctx.restore();
 
-          // Contour blanc autour de la vignette image
           ctx.save();
           ctx.translate(imgDist, 0);
           ctx.beginPath();
           ctx.arc(0, 0, imgSize / 2, 0, Math.PI * 2);
           ctx.lineWidth = 2;
-          ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+          ctx.strokeStyle = 'rgba(255,255,255,0.92)';
           ctx.stroke();
           ctx.restore();
         } else {
           ctx.fillStyle = textColor;
           const fontSize = Math.max(10, Math.min(17, Math.floor((radius / items.length) * 1.35)));
-          ctx.font = `600 ${fontSize}px -apple-system, Inter, sans-serif`;
+          ctx.font = `600 ${fontSize}px Inter, -apple-system, sans-serif`;
           ctx.textAlign = 'right';
           ctx.textBaseline = 'middle';
 
@@ -1532,7 +1558,6 @@
         startAngle = endAngle;
       });
 
-      // Reflet spéculaire subtil sur la moitié supérieure de la roue
       const sheenGrad = ctx.createLinearGradient(0, 0, 0, height);
       sheenGrad.addColorStop(0, 'rgba(255, 255, 255, 0.28)');
       sheenGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0)');
@@ -1545,9 +1570,7 @@
     }
 
     /**
-     * ============================================================================
-     * PHYSIQUE DE ROTATION & AUDIO CRISTALLIN
-     * ============================================================================
+     * Rotation & Audio synthétisé Web Audio API
      */
     function spinWheel() {
       if (isSpinning) return;
@@ -1568,17 +1591,11 @@
       const startRotation = currentRotation;
       const targetRotation = startRotation + totalDeltaAngle;
       const startTime = performance.now();
-      let lastFrameTime = startTime;
 
       function animateFrame(now) {
-        const dtSec = Math.max(0, (now - lastFrameTime) / 1000);
-        lastFrameTime = now;
-
         const elapsed = now - startTime;
         const progress = Math.min(elapsed / durationMs, 1);
-        // Décélération fluide indépendante du taux de rafraîchissement (60Hz / 120Hz)
-        const rateFactor = Math.min(1, dtSec * 60 + 0.001);
-        const easeOut = 1 - Math.pow(1 - progress, 4.2 - rateFactor * 0.05);
+        const easeOut = 1 - Math.pow(1 - progress, 4.2);
         currentRotation = startRotation + totalDeltaAngle * easeOut;
 
         drawWheel();
@@ -1660,9 +1677,7 @@
     }
 
     /**
-     * ============================================================================
-     * MODALE GAGNANT & CONFETTIS
-     * ============================================================================
+     * Modale résultat & Confettis
      */
     function openWinnerModal(winner, wasAutoRemoved) {
       const modal = document.getElementById('winner-modal');
@@ -1673,7 +1688,7 @@
       const removeBtn = document.getElementById('modal-remove-winner-btn');
 
       textEl.textContent = winner.label;
-      subtextEl.textContent = wasAutoRemoved ? 'Retiré automatiquement de la roue' : 'Félicitations !';
+      subtextEl.textContent = wasAutoRemoved ? 'Retiré automatiquement' : 'Résultat sélectionné';
 
       if (winner.image) {
         imgPreview.src = winner.image;
@@ -1703,7 +1718,7 @@
           wheel.items.splice(idx, 1);
           saveState();
           syncUIWithActiveWheel();
-          showToast(`Élément retiré`);
+          showToast('Élément éliminé');
         }
       }
       closeWinnerModal();
@@ -1716,7 +1731,7 @@
       canvas.height = window.innerHeight;
 
       const colors = ['#38BDF8', '#818CF8', '#F472B6', '#34D399', '#FBBF24'];
-      const particles = Array.from({ length: 90 }, () => ({
+      const particles = Array.from({ length: 85 }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height - canvas.height,
         w: Math.random() * 8 + 4,
@@ -1743,7 +1758,7 @@
           ctx.restore();
         });
         frames++;
-        if (frames < 150) {
+        if (frames < 140) {
           requestAnimationFrame(updateConfetti);
         } else {
           ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -1753,9 +1768,7 @@
     }
 
     /**
-     * ============================================================================
-     * AUDIO CRISTALLIN (WEB AUDIO API)
-     * ============================================================================
+     * Web Audio API
      */
     function initAudioContext() {
       if (!audioCtx) {
@@ -1801,7 +1814,7 @@
     function playWinFanfare() {
       if (!appState.soundEnabled || !audioCtx) return;
       try {
-        const notes = [587.33, 739.99, 880.00, 1174.66]; // Ré Majeur cristallin
+        const notes = [587.33, 739.99, 880.00, 1174.66];
         notes.forEach((freq, idx) => {
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
@@ -1822,9 +1835,7 @@
     }
 
     /**
-     * ============================================================================
-     * TIROIR PARAMÈTRES, EXPORT JSON & NAVIGATION
-     * ============================================================================
+     * Tiroir Paramètres, Export / Import JSON & Plein écran
      */
     function openSettingsDrawer() {
       document.getElementById('settings-backdrop').classList.remove('hidden');
@@ -1842,31 +1853,12 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `spinforge-config-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `roue-et-choix-${new Date().toISOString().slice(0, 10)}.json`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('Sauvegarde exportée');
-    }
-
-    function downloadSiteHTML() {
-      try {
-        saveState();
-        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'index.html';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast('Site HTML téléchargé');
-      } catch (err) {
-        showToast('Erreur lors du téléchargement');
-      }
+      showToast('Configuration exportée');
     }
 
     function importConfigJSON(event) {
@@ -1882,7 +1874,7 @@
             syncUIWithActiveWheel();
             showToast('Configuration importée');
           } else {
-            showToast('Fichier invalide');
+            showToast('Fichier JSON invalide');
           }
         } catch (err) {
           showToast('Erreur de lecture');
@@ -1897,19 +1889,6 @@
       setTimeout(resizeWheelCanvas, 50);
     }
 
-    function initGitHubDownloadLink() {
-      const downloadLink = document.getElementById('github-app-download-link');
-      if (!downloadLink) return;
-      if (GITHUB_APP_DOWNLOAD_URL) {
-        downloadLink.href = GITHUB_APP_DOWNLOAD_URL;
-        downloadLink.classList.remove('hidden');
-        downloadLink.classList.add('flex');
-      } else {
-        downloadLink.classList.add('hidden');
-        downloadLink.classList.remove('flex');
-      }
-    }
-
     function showToast(message) {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
@@ -1920,7 +1899,7 @@
       setTimeout(() => {
         toast.classList.add('opacity-0', 'translate-y-2');
         setTimeout(() => toast.remove(), 300);
-      }, 2400);
+      }, 2200);
     }
 
     function escapeHTML(str) {
