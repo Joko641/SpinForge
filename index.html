@@ -846,6 +846,21 @@
                                class="liquid-input w-full px-3 py-2 rounded-xl text-xs sm:text-sm">
                     </div>
                 </div>
+                <div class="pt-1">
+                    <span class="block text-[11px] font-semibold text-white/80 mb-1.5">
+                        🔁 Mode d'alarme
+                    </span>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" id="alarm-repeat-once-btn" onclick="setModalAlarmRepeat('once')"
+                                class="liquid-btn liquid-btn-active px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                            <span>1️⃣</span><span>Une fois</span>
+                        </button>
+                        <button type="button" id="alarm-repeat-loop-btn" onclick="setModalAlarmRepeat('loop')"
+                                class="liquid-btn px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                            <span>🔁</span><span>En boucle (réveil)</span>
+                        </button>
+                    </div>
+                </div>
                 <div class="flex items-center justify-between gap-2 text-xs">
                     <span id="notif-day-preview" class="font-semibold text-amber-200/95"></span>
                     <button type="button" onclick="downloadGiftCalendarEvent()"
@@ -871,6 +886,29 @@
 
     <!-- Conteneur de notifications -->
     <div id="toast-container"></div>
+
+    <!-- Bannière / Alerte Réveil en boucle -->
+    <div id="ringing-alarm-banner" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[125] w-[94vw] max-w-lg">
+        <div class="modal-pop liquid-glass-panel rounded-3xl p-4 sm:p-5 border-2 border-amber-300/80 shadow-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-black/55">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-12 h-12 rounded-2xl bg-amber-400/25 border border-amber-300/60 flex items-center justify-center text-2xl shrink-0 animate-bounce">
+                    ⏰
+                </div>
+                <div class="min-w-0">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-amber-300">
+                        🔁 Réveil en boucle actif
+                    </div>
+                    <div id="ringing-alarm-title" class="text-sm sm:text-base font-extrabold text-white truncate mt-0.5"></div>
+                    <div id="ringing-alarm-sub" class="text-xs text-white/75 truncate"></div>
+                </div>
+            </div>
+            <button type="button" onclick="stopRingingAlarm()"
+                    class="liquid-btn liquid-btn-primary px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold shrink-0 flex items-center justify-center gap-1.5">
+                <span>⏹️</span>
+                <span>Arrêter l'alarme</span>
+            </button>
+        </div>
+    </div>
 
     <!-- Modale Paramètres : Langue & Gestion des notifications planifiées -->
     <div id="settings-modal" class="hidden fixed inset-0 z-[115] flex items-center justify-center p-4 bg-black/70 backdrop-blur-md">
@@ -1257,15 +1295,165 @@
         }
 
         let pendingNotificationGift = null;
+        let pendingAlarmRepeatMode = 'once';
+        let activeRingingAlarm = null;
+        let alarmChimeTimerId = null;
+        let alarmChimeAudioCtx = null;
+
+        function setModalAlarmRepeat(mode) {
+            pendingAlarmRepeatMode = (mode === 'loop') ? 'loop' : 'once';
+            const onceBtn = document.getElementById('alarm-repeat-once-btn');
+            const loopBtn = document.getElementById('alarm-repeat-loop-btn');
+            if (onceBtn) onceBtn.classList.toggle('liquid-btn-active', pendingAlarmRepeatMode === 'once');
+            if (loopBtn) loopBtn.classList.toggle('liquid-btn-active', pendingAlarmRepeatMode === 'loop');
+        }
+
+        function openGiftAlarmById(giftId) {
+            const gift = state.gifts.find(g => g.id === giftId);
+            if (!gift) return;
+            openGiftNotifModal(gift);
+        }
+
+        function startAlarmChimeLoop() {
+            stopAlarmChimeLoop();
+            const playWakeTone = () => {
+                if (!activeRingingAlarm) return;
+                try {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!alarmChimeAudioCtx) {
+                        alarmChimeAudioCtx = new AudioCtx();
+                    }
+                    if (alarmChimeAudioCtx.state === 'suspended') {
+                        alarmChimeAudioCtx.resume();
+                    }
+                    const now = alarmChimeAudioCtx.currentTime;
+                    const freqs = [587.33, 783.99, 987.77];
+                    freqs.forEach((freq, idx) => {
+                        const osc = alarmChimeAudioCtx.createOscillator();
+                        const gain = alarmChimeAudioCtx.createGain();
+                        osc.type = 'sine';
+                        const startAt = now + idx * 0.14;
+                        osc.frequency.setValueAtTime(freq, startAt);
+                        gain.gain.setValueAtTime(0.001, startAt);
+                        gain.gain.exponentialRampToValueAtTime(0.18, startAt + 0.03);
+                        gain.gain.exponentialRampToValueAtTime(0.0008, startAt + 0.45);
+                        osc.connect(gain);
+                        gain.connect(alarmChimeAudioCtx.destination);
+                        osc.start(startAt);
+                        osc.stop(startAt + 0.5);
+                    });
+                } catch (e) {
+                    // Ignorer si l'audio est bloqué
+                }
+            };
+
+            playWakeTone();
+            alarmChimeTimerId = setInterval(playWakeTone, 2400);
+        }
+
+        function stopAlarmChimeLoop() {
+            if (alarmChimeTimerId) {
+                clearInterval(alarmChimeTimerId);
+                alarmChimeTimerId = null;
+            }
+        }
+
+        function triggerLoopingAlarmAlert(item) {
+            activeRingingAlarm = item;
+            const banner = document.getElementById('ringing-alarm-banner');
+            const titleEl = document.getElementById('ringing-alarm-title');
+            const subEl = document.getElementById('ringing-alarm-sub');
+            if (titleEl) {
+                const gName = item.gift && item.gift.name ? item.gift.name : 'Cadeau';
+                titleEl.textContent = `⏰ ${gName}`;
+            }
+            if (subEl) {
+                subEl.textContent = item.scheduleLabel || 'Réveil en boucle';
+            }
+            if (banner) banner.classList.remove('hidden');
+            startAlarmChimeLoop();
+        }
+
+        function stopRingingAlarm() {
+            const stoppedId = activeRingingAlarm ? activeRingingAlarm.id : null;
+            activeRingingAlarm = null;
+            stopAlarmChimeLoop();
+            const banner = document.getElementById('ringing-alarm-banner');
+            if (banner) banner.classList.add('hidden');
+
+            if (stoppedId && Array.isArray(state.scheduledNotifications)) {
+                const beforeLen = state.scheduledNotifications.length;
+                state.scheduledNotifications = state.scheduledNotifications.filter(n => n.id !== stoppedId);
+                if (state.scheduledNotifications.length !== beforeLen) {
+                    saveState();
+                    renderScheduledNotificationsList();
+                }
+            }
+        }
+
+        function loadState() {
+            const sorted = [...state.scheduledNotifications].sort((a, b) => a.targetTimestamp - b.targetTimestamp);
+            listEl.innerHTML = sorted.map((item) => {
+                const giftName = item.gift && item.gift.name ? item.gift.name : 'Cadeau';
+                const giftStars = item.gift && item.gift.stars ? item.gift.stars : 5;
+                const whenLabel = item.scheduleLabel || new Date(item.targetTimestamp).toLocaleString(getLocale());
+                const modeBadge = item.repeatMode === 'loop' ? '🔁 En boucle (réveil)' : '1️⃣ Une fois';
+                return `
+                    <div class="flex items-center justify-between gap-3 bg-black/25 border border-white/15 rounded-2xl px-3.5 py-2.5">
+                        <div class="min-w-0 flex-1">
+                            <div class="text-xs sm:text-sm font-bold text-white truncate">
+                                🎁 ${escapeHtml(giftName)} <span class="text-amber-300 font-semibold">(${giftStars}/5 ★)</span>
+                            </div>
+                            <div class="text-[11px] text-amber-200/85 truncate mt-0.5">
+                                🗓️ ${escapeHtml(whenLabel)} • <span class="font-bold text-white/90">${escapeHtml(modeBadge)}</span>
+                            </div>
+                        </div>
+                        <button type="button" onclick="deleteScheduledNotification('${escapeHtml(item.id)}')"
+                                class="liquid-btn px-3 py-1.5 rounded-xl text-xs font-bold text-rose-200 shrink-0">
+                            🗑️ ${escapeHtml(t.deleteOne)}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function deleteScheduledNotification(schedId) {
+            if (activeRingingAlarm && activeRingingAlarm.id === schedId) {
+                stopRingingAlarm();
+            }
+            if (!Array.isArray(state.scheduledNotifications)) return;
+            const beforeLen = state.scheduledNotifications.length;
+            state.scheduledNotifications = state.scheduledNotifications.filter((n) => n.id !== schedId);
+            if (state.scheduledNotifications.length !== beforeLen) {
+                saveState();
+                renderScheduledNotificationsList();
+                showToast(getLangStrings().deletedOneToast, '🗑️');
+            }
+        }
+
+        function clearAllScheduledNotifications() {
+            stopRingingAlarm();
+            if (!Array.isArray(state.scheduledNotifications) || state.scheduledNotifications.length === 0) return;
+            state.scheduledNotifications = [];
+            saveState();
+            renderScheduledNotificationsList();
+            showToast(getLangStrings().deletedAllToast, '🗑️');
+        }
 
         function loadState() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (raw) {
                     const parsed = JSON.parse(raw);
-                    state = { ...state, ...parsed };
+                    state = {
+                        ...state,
+                        ...parsed
+                    };
                     if (!Array.isArray(state.gifts) || state.gifts.length === 0) {
                         state.gifts = [...DEFAULT_GIFTS];
+                    }
+                    if (!Array.isArray(state.scheduledNotifications)) {
+                        state.scheduledNotifications = [];
                     }
                     if (!Array.isArray(state.recipients) || state.recipients.length === 0) {
                         state.recipients = ['Maman', 'Lucas', 'Chloé'];
@@ -2070,6 +2258,7 @@
 
             if (dateInput) dateInput.value = `${yyyy}-${mm}-${dd}`;
             if (timeInput) timeInput.value = `${hh}:${min}`;
+            setModalAlarmRepeat('once');
             updateNotifDayPreview();
 
             if (modal) modal.classList.remove('hidden');
@@ -2108,68 +2297,6 @@
                 }
             }
             showToast(getLangStrings().notifSentToast(gift.name), '🔔');
-        }
-
-        function updateNotifDayPreview() {
-            const dateInput = document.getElementById('notif-schedule-date');
-            const timeInput = document.getElementById('notif-schedule-time');
-            const previewEl = document.getElementById('notif-day-preview');
-            if (!dateInput || !previewEl) return;
-            previewEl.textContent = `🗓️ ${formatFrenchDayAndDate(dateInput.value, timeInput ? timeInput.value : '09:00')}`;
-        }
-
-        function openGiftNotifModal(gift) {
-            pendingNotificationGift = gift;
-            const modal = document.getElementById('gift-notif-modal');
-            const nameEl = document.getElementById('notif-modal-gift-name');
-            const metaEl = document.getElementById('notif-modal-gift-meta');
-            const dateInput = document.getElementById('notif-schedule-date');
-            const timeInput = document.getElementById('notif-schedule-time');
-
-            if (nameEl) nameEl.textContent = gift.name;
-            const starsText = `${'★'.repeat(gift.stars)}${'☆'.repeat(5 - gift.stars)} (${gift.stars}/5)`;
-            const ownerText = gift.owner === 'me' ? 'Ma liste' : `Liste de ${gift.owner}`;
-            if (metaEl) metaEl.textContent = `${ownerText} • ${gift.category} • ${starsText}`;
-
-            const now = new Date();
-            const defaultDate = new Date(now.getTime() + 60 * 60 * 1000);
-            const yyyy = defaultDate.getFullYear();
-            const mm = String(defaultDate.getMonth() + 1).padStart(2, '0');
-            const dd = String(defaultDate.getDate()).padStart(2, '0');
-            const hh = String(defaultDate.getHours()).padStart(2, '0');
-            const min = String(defaultDate.getMinutes()).padStart(2, '0');
-
-            if (dateInput) dateInput.value = `${yyyy}-${mm}-${dd}`;
-            if (timeInput) timeInput.value = `${hh}:${min}`;
-            updateNotifDayPreview();
-
-            if (modal) modal.classList.remove('hidden');
-        }
-
-        function closeGiftNotifModal() {
-            pendingNotificationGift = null;
-            const modal = document.getElementById('gift-notif-modal');
-            if (modal) modal.classList.add('hidden');
-        }
-
-        function buildGiftNotificationPayload(gift, scheduleLabel = '') {
-            const title = `WishFlow • ${gift.name}`;
-            const schedulePart = scheduleLabel ? ` (${scheduleLabel})` : '';
-            const body = `Objet : ${gift.name} (${gift.stars} ★)${schedulePart}${gift.owner !== 'me' ? ' — Liste de ' + gift.owner : ''}${gift.note ? ' • ' + gift.note : ''}`;
-            return { title, body };
-        }
-
-        async function dispatchSystemOrAppNotification(gift, scheduleLabel = '') {
-            const { title, body } = buildGiftNotificationPayload(gift, scheduleLabel);
-
-            if (typeof window.envoyerVraieNotifTelephone === 'function') {
-                try {
-                    await window.envoyerVraieNotifTelephone(title, body);
-                } catch (e) {
-                    // Ignorer les erreurs d'envoi
-                }
-            }
-            showToast(`Notification envoyée : « ${gift.name} »`, '🔔');
         }
 
         function downloadGiftCalendarEvent() {
@@ -2219,11 +2346,29 @@
             const timeInput = document.getElementById('notif-schedule-time');
             const dateStr = dateInput ? dateInput.value : '';
             const timeStr = timeInput ? timeInput.value : '09:00';
+            const repeatMode = pendingAlarmRepeatMode === 'loop' ? 'loop' : 'once';
 
             closeGiftNotifModal();
 
             if (!dateStr) {
-                await dispatchSystemOrAppNotification(giftToNotify);
+                if (repeatMode === 'loop') {
+                    const loopItem = {
+                        id: 'sched-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                        gift: giftToNotify,
+                        targetTimestamp: Date.now(),
+                        scheduleLabel: 'Réveil en boucle',
+                        repeatMode: 'loop',
+                        lastRingAt: Date.now()
+                    };
+                    if (!Array.isArray(state.scheduledNotifications)) state.scheduledNotifications = [];
+                    state.scheduledNotifications.push(loopItem);
+                    saveState();
+                    renderScheduledNotificationsList();
+                    await dispatchSystemOrAppNotification(giftToNotify, '🔁 En boucle (réveil)');
+                    triggerLoopingAlarmAlert(loopItem);
+                } else {
+                    await dispatchSystemOrAppNotification(giftToNotify);
+                }
                 return;
             }
 
@@ -2239,7 +2384,24 @@
             }
 
             if (targetTimestamp <= Date.now()) {
-                await dispatchSystemOrAppNotification(giftToNotify, scheduleLabel);
+                if (repeatMode === 'loop') {
+                    const loopItem = {
+                        id: 'sched-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                        gift: giftToNotify,
+                        targetTimestamp: targetTimestamp,
+                        scheduleLabel: scheduleLabel,
+                        repeatMode: 'loop',
+                        lastRingAt: Date.now()
+                    };
+                    if (!Array.isArray(state.scheduledNotifications)) state.scheduledNotifications = [];
+                    state.scheduledNotifications.push(loopItem);
+                    saveState();
+                    renderScheduledNotificationsList();
+                    await dispatchSystemOrAppNotification(giftToNotify, `${scheduleLabel} • 🔁 En boucle`);
+                    triggerLoopingAlarmAlert(loopItem);
+                } else {
+                    await dispatchSystemOrAppNotification(giftToNotify, scheduleLabel);
+                }
                 return;
             }
 
@@ -2251,11 +2413,13 @@
                 id: 'sched-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
                 gift: giftToNotify,
                 targetTimestamp: targetTimestamp,
-                scheduleLabel: scheduleLabel
+                scheduleLabel: scheduleLabel,
+                repeatMode: repeatMode,
+                lastRingAt: 0
             });
             saveState();
             renderScheduledNotificationsList();
-            showToast(getLangStrings().notifScheduledToast(scheduleLabel), '⏰');
+            showToast(getLangStrings().notifScheduledToast(scheduleLabel), repeatMode === 'loop' ? '🔁' : '⏰');
         }
 
         function processDueScheduledNotifications() {
@@ -2266,8 +2430,21 @@
 
             state.scheduledNotifications.forEach(item => {
                 if (item.targetTimestamp <= now) {
-                    changed = true;
-                    dispatchSystemOrAppNotification(item.gift, item.scheduleLabel);
+                    if (item.repeatMode === 'loop') {
+                        const elapsedSinceLastRing = now - (item.lastRingAt || 0);
+                        if (elapsedSinceLastRing >= 8000) {
+                            item.lastRingAt = now;
+                            changed = true;
+                            dispatchSystemOrAppNotification(item.gift, `${item.scheduleLabel || ''} • 🔁 En boucle`);
+                            if (!activeRingingAlarm || activeRingingAlarm.id === item.id) {
+                                triggerLoopingAlarmAlert(item);
+                            }
+                        }
+                        remaining.push(item);
+                    } else {
+                        changed = true;
+                        dispatchSystemOrAppNotification(item.gift, item.scheduleLabel);
+                    }
                 } else {
                     remaining.push(item);
                 }
@@ -2376,15 +2553,30 @@
                                     ` : ''}
 
                                     ${gift.url ? `
-                                        <div class="mt-2.5">
+                                        <div class="mt-2.5 flex flex-wrap items-center gap-2">
                                             <a href="${escapeHtml(gift.url)}" target="_blank" rel="noopener noreferrer"
                                                class="liquid-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-white">
                                                 <span>🔗</span>
                                                 <span>Voir sur ${escapeHtml(domain)}</span>
                                                 <span class="text-white/60">↗</span>
                                             </a>
+                                            <button type="button" onclick="openGiftAlarmById('${gift.id}')"
+                                                    title="Programmer ou reprogrammer une alarme pour cet objet"
+                                                    class="liquid-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-amber-200">
+                                                <span>⏰</span>
+                                                <span>Alarme</span>
+                                            </button>
                                         </div>
-                                    ` : ''}
+                                    ` : `
+                                        <div class="mt-2.5 flex flex-wrap items-center gap-2">
+                                            <button type="button" onclick="openGiftAlarmById('${gift.id}')"
+                                                    title="Programmer ou reprogrammer une alarme pour cet objet"
+                                                    class="liquid-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-amber-200">
+                                                <span>⏰</span>
+                                                <span>Alarme</span>
+                                            </button>
+                                        </div>
+                                    `}
                                 </div>
                             </div>
 
@@ -2556,7 +2748,7 @@
             animateSeasonCanvas();
             startSplashSequence();
             processDueScheduledNotifications();
-            setInterval(processDueScheduledNotifications, 10000);
+            setInterval(processDueScheduledNotifications, 3000);
         });
 
         /* =====================================================================
